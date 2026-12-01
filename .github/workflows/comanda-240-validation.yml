@@ -60,6 +60,13 @@ jobs:
             exit 1
           fi
 
+      - name: Upload review report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comanda-deepseek-review
+          path: ${{ runner.temp }}/review.md
+          if-no-files-found: error
+
       - name: Verify the report catches the planted regression
         shell: bash
         run: |
@@ -68,10 +75,3 @@ jobs:
             echo 'The report did not identify subtraction replacing addition in calculate.py.' >&2
             exit 1
           fi
-
-      - name: Upload review report
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: comanda-deepseek-review
-          path: ${{ runner.temp }}/review.md
-          if-no-files-found: error
